@@ -6,7 +6,7 @@ from dotenv import load_dotenv
 from functools import lru_cache
 
 
-# Load environment variables
+
 BASE_DIR = Path(__file__).resolve().parent.parent
 load_dotenv(BASE_DIR / ".env")
 

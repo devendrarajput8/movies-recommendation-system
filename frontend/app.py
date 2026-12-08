@@ -7,9 +7,6 @@ import requests
 import streamlit as st
 
 
-# ==========================================
-# PAGE CONFIGURATION
-# ==========================================
 
 st.set_page_config(
     page_title="CineMatch AI",
@@ -18,9 +15,6 @@ st.set_page_config(
 )
 
 
-# ==========================================
-# HTML RENDERING FUNCTION
-# ==========================================
 
 def render_html(content):
     clean_html = "\n".join(
@@ -35,9 +29,7 @@ def render_html(content):
     )
 
 
-# ==========================================
-# BACKEND CONFIGURATION
-# ==========================================
+
 
 backend_url = os.getenv("BACKEND_URL")
 
@@ -52,9 +44,6 @@ API_URL = (
 ).strip().rstrip("/")
 
 
-# ==========================================
-# CUSTOM CSS AND ANIMATIONS
-# ==========================================
 
 render_html("""
 <style>
@@ -443,9 +432,6 @@ render_html("""
 """)
 
 
-# ==========================================
-# LOAD MOVIE LIBRARY
-# ==========================================
 
 @st.cache_data(ttl=3600, show_spinner=False)
 def load_movies(api_url):
@@ -460,9 +446,6 @@ def load_movies(api_url):
     return response.json()["movies"]
 
 
-# ==========================================
-# CUSTOM LOADING ANIMATION
-# ==========================================
 
 def loader(message):
 
@@ -479,9 +462,6 @@ def loader(message):
     return slot
 
 
-# ==========================================
-# MOVIE CARD COMPONENT
-# ==========================================
 
 def movie_card(movie):
 
@@ -547,9 +527,6 @@ def movie_card(movie):
     )
 
 
-# ==========================================
-# NAVIGATION BAR
-# ==========================================
 
 render_html("""
 <div class="brand">
@@ -566,9 +543,6 @@ page = st.radio(
 )
 
 
-# ==========================================
-# HOME PAGE
-# ==========================================
 
 if page == "Home":
 
@@ -747,9 +721,6 @@ if page == "Home":
         )
 
 
-# ==========================================
-# ABOUT PAGE
-# ==========================================
 
 else:
 
@@ -839,9 +810,7 @@ else:
     """)
 
 
-# ==========================================
-# FOOTER
-# ==========================================
+
 
 render_html("""
 <div class="footer">

@@ -5,12 +5,12 @@ from pathlib import Path
 from sklearn.metrics.pairwise import cosine_similarity
 
 
-# 1. Models folder path
+
 BASE_DIR = Path(__file__).resolve().parent.parent
 MODEL_DIR = BASE_DIR / "models"
 
 
-# 2. Load pickle files
+
 df = pd.read_pickle(MODEL_DIR / "df.pkl")
 
 with open(MODEL_DIR / "indices.pkl", "rb") as file:
@@ -20,12 +20,12 @@ with open(MODEL_DIR / "tfidf_matrix.pkl", "rb") as file:
     tfidf_matrix = pickle.load(file)
 
 
-# 3. Validate model data
+
 if len(df) != tfidf_matrix.shape[0]:
     raise ValueError("Dataset and TF-IDF matrix size mismatch")
 
 
-# 4. Recommendation function
+
 def recommend(title, n=10):
 
     if title not in indices:
@@ -33,7 +33,7 @@ def recommend(title, n=10):
 
     idx = indices[title]
 
-    # Handle movies with duplicate titles
+    
     if isinstance(idx, pd.Series):
         idx = idx.iloc[0]
 
