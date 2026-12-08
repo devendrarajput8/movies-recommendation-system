@@ -1,0 +1,30 @@
+# Virtual Environments
+venv/
+.venv/
+env/
+
+# Secret API Keys
+.env
+.env.*
+!.env.example
+
+# Python Cache
+__pycache__/
+*.pyc
+*.pyo
+
+# Jupyter Notebook Cache
+.ipynb_checkpoints/
+
+# Streamlit Secrets
+.streamlit/secrets.toml
+
+# VS Code Settings
+.vscode/
+
+# Log Files
+*.log
+
+# System Files
+.DS_Store
+Thumbs.db
